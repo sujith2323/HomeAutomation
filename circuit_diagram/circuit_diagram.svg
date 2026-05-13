@@ -1,0 +1,169 @@
+<svg viewBox="0 0 900 650" xmlns="http://www.w3.org/2000/svg" font-family="monospace" font-size="12">
+
+  <!-- Background -->
+  <rect width="900" height="650" fill="#1a1a2e" rx="12"/>
+  <text x="450" y="35" text-anchor="middle" fill="#e0e0ff" font-size="18" font-weight="bold">Smart Home Automation — Circuit Diagram</text>
+  <text x="450" y="54" text-anchor="middle" fill="#888" font-size="11">NodeMCU ESP8266 + Relay + DHT11 + LDR</text>
+
+  <!-- ── NodeMCU ── -->
+  <rect x="330" y="80" width="240" height="300" rx="8" fill="#0d3b6e" stroke="#4fc3f7" stroke-width="2"/>
+  <text x="450" y="101" text-anchor="middle" fill="#4fc3f7" font-size="13" font-weight="bold">NodeMCU ESP8266</text>
+
+  <!-- Pin labels left side -->
+  <text x="338" y="135" fill="#a5d6a7" font-size="10">3.3V</text>
+  <text x="338" y="155" fill="#ef9a9a" font-size="10">GND</text>
+  <text x="338" y="175" fill="#fff176" font-size="10">D1</text>
+  <text x="338" y="195" fill="#fff176" font-size="10">D2</text>
+  <text x="338" y="215" fill="#fff176" font-size="10">D5</text>
+  <text x="338" y="235" fill="#ce93d8" font-size="10">A0</text>
+  <text x="338" y="255" fill="#4fc3f7" font-size="10">VIN</text>
+
+  <!-- Pin labels right side -->
+  <text x="540" y="135" fill="#a5d6a7" font-size="10">3.3V</text>
+  <text x="540" y="155" fill="#ef9a9a" font-size="10">GND</text>
+
+  <!-- Pin dots left -->
+  <circle cx="330" cy="131" r="4" fill="#a5d6a7"/>
+  <circle cx="330" cy="151" r="4" fill="#ef9a9a"/>
+  <circle cx="330" cy="171" r="4" fill="#fff176"/>
+  <circle cx="330" cy="191" r="4" fill="#fff176"/>
+  <circle cx="330" cy="211" r="4" fill="#fff176"/>
+  <circle cx="330" cy="231" r="4" fill="#ce93d8"/>
+  <circle cx="330" cy="251" r="4" fill="#4fc3f7"/>
+
+  <!-- Pin dots right -->
+  <circle cx="570" cy="131" r="4" fill="#a5d6a7"/>
+  <circle cx="570" cy="151" r="4" fill="#ef9a9a"/>
+
+  <!-- Wi-Fi symbol inside NodeMCU -->
+  <text x="450" y="330" text-anchor="middle" fill="#4fc3f7" font-size="10">📶 Wi-Fi / Blynk Cloud</text>
+  <text x="450" y="348" text-anchor="middle" fill="#888" font-size="9">80 MHz | 4MB Flash | 3.3V</text>
+  <rect x="360" y="355" width="180" height="16" rx="3" fill="#0a2a4a"/>
+  <text x="450" y="367" text-anchor="middle" fill="#4dd0e1" font-size="9">USB powered (5V → 3.3V reg)</text>
+
+  <!-- ── 2-Channel Relay Module ── -->
+  <rect x="30" y="100" width="180" height="160" rx="8" fill="#1b3a1b" stroke="#66bb6a" stroke-width="2"/>
+  <text x="120" y="120" text-anchor="middle" fill="#66bb6a" font-size="12" font-weight="bold">2-CH Relay</text>
+  <text x="120" y="136" text-anchor="middle" fill="#888" font-size="9">Active LOW</text>
+
+  <!-- Relay pins -->
+  <text x="38" y="158" fill="#4fc3f7" font-size="10">VCC</text>
+  <text x="38" y="176" fill="#ef9a9a" font-size="10">GND</text>
+  <text x="38" y="194" fill="#fff176" font-size="10">IN1</text>
+  <text x="38" y="212" fill="#fff176" font-size="10">IN2</text>
+  <circle cx="210" cy="154" r="4" fill="#4fc3f7"/>
+  <circle cx="210" cy="172" r="4" fill="#ef9a9a"/>
+  <circle cx="210" cy="190" r="4" fill="#fff176"/>
+  <circle cx="210" cy="208" r="4" fill="#fff176"/>
+
+  <!-- Relay output terminals -->
+  <text x="55" y="240" fill="#ff7043" font-size="9">COM1 NO1 NC1</text>
+  <text x="55" y="256" fill="#ff7043" font-size="9">COM2 NO2 NC2</text>
+
+  <!-- Relay → NodeMCU wires -->
+  <!-- VCC line (blue) -->
+  <line x1="210" y1="154" x2="280" y2="154" stroke="#4fc3f7" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="280" y1="154" x2="280" y2="251" stroke="#4fc3f7" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <line x1="280" y1="251" x2="330" y2="251" stroke="#4fc3f7" stroke-width="1.5" stroke-dasharray="4,2"/>
+  <!-- GND line (red) -->
+  <line x1="210" y1="172" x2="270" y2="172" stroke="#ef9a9a" stroke-width="1.5"/>
+  <line x1="270" y1="172" x2="270" y2="160" stroke="#ef9a9a" stroke-width="1.5"/>
+  <line x1="270" y1="160" x2="330" y2="160" stroke="#ef9a9a" stroke-width="1.5"/>
+  <!-- IN1 → D1 (yellow) -->
+  <line x1="210" y1="190" x2="260" y2="190" stroke="#fff176" stroke-width="1.5"/>
+  <line x1="260" y1="190" x2="260" y2="171" stroke="#fff176" stroke-width="1.5"/>
+  <line x1="260" y1="171" x2="330" y2="171" stroke="#fff176" stroke-width="1.5"/>
+  <!-- IN2 → D2 (yellow) -->
+  <line x1="210" y1="208" x2="250" y2="208" stroke="#ffd54f" stroke-width="1.5"/>
+  <line x1="250" y1="208" x2="250" y2="191" stroke="#ffd54f" stroke-width="1.5"/>
+  <line x1="250" y1="191" x2="330" y2="191" stroke="#ffd54f" stroke-width="1.5"/>
+
+  <!-- ── DHT11 Sensor ── -->
+  <rect x="630" y="100" width="160" height="130" rx="8" fill="#3b1f1f" stroke="#ef9a9a" stroke-width="2"/>
+  <text x="710" y="120" text-anchor="middle" fill="#ef9a9a" font-size="12" font-weight="bold">DHT11</text>
+  <text x="710" y="136" text-anchor="middle" fill="#888" font-size="9">Temp &amp; Humidity</text>
+
+  <circle cx="630" cy="160" r="4" fill="#a5d6a7"/>
+  <circle cx="630" cy="178" r="4" fill="#ef9a9a"/>
+  <circle cx="630" cy="196" r="4" fill="#fff176"/>
+  <text x="638" y="164" fill="#a5d6a7" font-size="10">VCC (3.3V)</text>
+  <text x="638" y="182" fill="#ef9a9a" font-size="10">GND</text>
+  <text x="638" y="200" fill="#fff176" font-size="10">DATA → D5</text>
+
+  <text x="710" y="220" text-anchor="middle" fill="#888" font-size="9">0–50°C | 20–90% RH</text>
+
+  <!-- DHT11 → NodeMCU wires -->
+  <line x1="630" y1="160" x2="600" y2="160" stroke="#a5d6a7" stroke-width="1.5"/>
+  <line x1="600" y1="160" x2="600" y2="131" stroke="#a5d6a7" stroke-width="1.5"/>
+  <line x1="600" y1="131" x2="570" y2="131" stroke="#a5d6a7" stroke-width="1.5"/>
+  <line x1="630" y1="178" x2="595" y2="178" stroke="#ef9a9a" stroke-width="1.5"/>
+  <line x1="595" y1="178" x2="595" y2="151" stroke="#ef9a9a" stroke-width="1.5"/>
+  <line x1="595" y1="151" x2="570" y2="151" stroke="#ef9a9a" stroke-width="1.5"/>
+  <line x1="630" y1="196" x2="590" y2="196" stroke="#fff176" stroke-width="1.5"/>
+  <line x1="590" y1="196" x2="590" y2="211" stroke="#fff176" stroke-width="1.5"/>
+  <line x1="590" y1="211" x2="570" y2="211" stroke="#fff176" stroke-width="1.5"/>
+
+  <!-- ── LDR Voltage Divider ── -->
+  <rect x="630" y="270" width="220" height="170" rx="8" fill="#1f2b3b" stroke="#ce93d8" stroke-width="2"/>
+  <text x="740" y="290" text-anchor="middle" fill="#ce93d8" font-size="12" font-weight="bold">LDR Voltage Divider</text>
+
+  <!-- 3.3V rail -->
+  <line x1="700" y1="305" x2="700" y2="315" stroke="#a5d6a7" stroke-width="2"/>
+  <text x="715" y="312" fill="#a5d6a7" font-size="10">3.3V</text>
+
+  <!-- LDR symbol -->
+  <rect x="685" y="315" width="30" height="40" rx="3" fill="#2a2a0a" stroke="#fff176" stroke-width="1.5"/>
+  <text x="700" y="339" text-anchor="middle" fill="#fff176" font-size="9">LDR</text>
+  <line x1="680" y1="320" x2="675" y2="310" stroke="#fff176" stroke-width="1" stroke-dasharray="2"/>
+  <line x1="690" y1="318" x2="685" y2="308" stroke="#fff176" stroke-width="1" stroke-dasharray="2"/>
+
+  <!-- A0 junction -->
+  <line x1="700" y1="355" x2="700" y2="370" stroke="#ce93d8" stroke-width="2"/>
+  <circle cx="700" cy="370" r="4" fill="#ce93d8"/>
+  <line x1="700" y1="370" x2="638" y2="370" stroke="#ce93d8" stroke-width="1.5"/>
+  <text x="640" y="366" fill="#ce93d8" font-size="9">→ A0</text>
+
+  <!-- 10kΩ resistor -->
+  <rect x="685" y="375" width="30" height="40" rx="3" fill="#2a1a0a" stroke="#ffcc02" stroke-width="1.5"/>
+  <text x="700" y="399" text-anchor="middle" fill="#ffcc02" font-size="9">10kΩ</text>
+
+  <!-- GND -->
+  <line x1="700" y1="415" x2="700" y2="425" stroke="#ef9a9a" stroke-width="2"/>
+  <line x1="688" y1="425" x2="712" y2="425" stroke="#ef9a9a" stroke-width="2"/>
+  <line x1="692" y1="429" x2="708" y2="429" stroke="#ef9a9a" stroke-width="1.5"/>
+  <line x1="696" y1="433" x2="704" y2="433" stroke="#ef9a9a" stroke-width="1"/>
+  <text x="720" y="428" fill="#ef9a9a" font-size="9">GND</text>
+
+  <!-- LDR → NodeMCU A0 wire -->
+  <line x1="638" y1="370" x2="610" y2="370" stroke="#ce93d8" stroke-width="1.5"/>
+  <line x1="610" y1="370" x2="610" y2="231" stroke="#ce93d8" stroke-width="1.5"/>
+  <line x1="610" y1="231" x2="570" y2="231" stroke="#ce93d8" stroke-width="1.5"/>
+
+  <!-- ── AC Appliances ── -->
+  <rect x="30" y="320" width="180" height="130" rx="8" fill="#2a1500" stroke="#ff7043" stroke-width="2"/>
+  <text x="120" y="340" text-anchor="middle" fill="#ff7043" font-size="12" font-weight="bold">AC Appliances</text>
+  <text x="120" y="358" text-anchor="middle" fill="#888" font-size="9">⚠ HIGH VOLTAGE — 230V AC</text>
+
+  <text x="50" y="380" fill="#ffcc02" font-size="10">💡 Light (30W)</text>
+  <text x="60" y="396" fill="#888" font-size="9">Phase → Relay COM1</text>
+  <text x="60" y="410" fill="#888" font-size="9">NO1 → Light Live</text>
+
+  <text x="50" y="430" fill="#80cbc4" font-size="10">🌀 Fan (70W)</text>
+  <text x="60" y="446" fill="#888" font-size="9">Phase → Relay COM2</text>
+
+  <!-- Relay → AC Appliance connection line -->
+  <line x1="120" y1="260" x2="120" y2="320" stroke="#ff7043" stroke-width="1.5" stroke-dasharray="5,3"/>
+
+  <!-- ── Legend ── -->
+  <rect x="30" y="480" width="840" height="80" rx="6" fill="#111" stroke="#333" stroke-width="1"/>
+  <text x="450" y="498" text-anchor="middle" fill="#888" font-size="11" font-weight="bold">Wire Legend</text>
+  <circle cx="60" cy="514" r="5" fill="#a5d6a7"/><text x="72" y="518" fill="#a5d6a7" font-size="10">3.3V Power</text>
+  <circle cx="170" cy="514" r="5" fill="#ef9a9a"/><text x="182" y="518" fill="#ef9a9a" font-size="10">GND</text>
+  <circle cx="260" cy="514" r="5" fill="#fff176"/><text x="272" y="518" fill="#fff176" font-size="10">Signal / Data</text>
+  <circle cx="380" cy="514" r="5" fill="#ce93d8"/><text x="392" y="518" fill="#ce93d8" font-size="10">Analog (A0)</text>
+  <circle cx="490" cy="514" r="5" fill="#4fc3f7"/><text x="502" y="518" fill="#4fc3f7" font-size="10">VIN (5V)</text>
+  <circle cx="580" cy="514" r="5" fill="#ff7043"/><text x="592" y="518" fill="#ff7043" font-size="10">AC High Voltage</text>
+  <circle cx="710" cy="514" r="5" fill="#ffcc02"/><text x="722" y="518" fill="#ffcc02" font-size="10">Resistor</text>
+
+  <text x="450" y="548" text-anchor="middle" fill="#555" font-size="10">Relay logic: Active LOW — LOW signal = relay ON (appliance energised) | HIGH signal = relay OFF</text>
+</svg>
